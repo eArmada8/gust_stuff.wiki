@@ -2,5 +2,5 @@
 
 - [Basic Modding Tutorial](https://github.com/eArmada8/gust_stuff/wiki/Basic-Modding-Tutorial)
   - A basic tutorial that will probably be enough for most modders.  Read this if you want to use Blender to modify existing assets inside a model (*e.g.* change or delete part of a mesh, change a texture, etc.)
-- [Link to README](https://github.com/eArmada8/gust_stuff/blob/main/G1M%20Exporter/README.md)
+- [Link to README](https://github.com/eArmada8/gust_stuff/blob/main/README.md)
   - Basic documentation that comes with the exporter, including details like command line options.
