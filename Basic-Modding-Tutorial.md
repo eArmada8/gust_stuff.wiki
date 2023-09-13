@@ -127,7 +127,7 @@ This time I want to remove the medicine bottle Ryza's belt.  This will not be as
 
 4. [Repack and test your model](#repacking-the-model)  Congratulations on your second mod!
 
-![](https://github.com/eArmada8/gust_stuff/blob/main/doc/basic_tutorial_img/03_02.png)
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/basic_tutorial_img/03_03.png)
 
 ## Basic Texture Replacement
 
