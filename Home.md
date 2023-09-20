@@ -6,5 +6,7 @@
   - A deeper dive into the application of textures and pixel shader parameters.
 - [Obtaining the skeleton for weight painting](https://github.com/eArmada8/gust_stuff/wiki/Obtaining-the-skeleton-for-weight-painting)
   - How to generate a glTF file with the model skeleton, so that you can weight paint and/or preview animation transformations.
+- [Transferring a costume from one character or game to another](https://github.com/eArmada8/gust_stuff/wiki/Transferring-a-costume-from-one-character-or-game-to-another)
+  - Not for the faint of heart, but I cover a lot of ground so it is worthwhile in my opinion.  Learn to transfer assets, including weight transfer and mesh segmentation.  I also cover how to add new textures to the g1t, and how to add new meshes to the g1m.
 - [Link to README](https://github.com/eArmada8/gust_stuff/blob/main/README.md)
   - Basic documentation that comes with the exporter, including details like command line options.
