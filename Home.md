@@ -1,3 +1,5 @@
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/banner.png)
+
 # Tutorials for the G1M Exporter
 
 - [Basic Modding Tutorial](https://github.com/eArmada8/gust_stuff/wiki/Basic-Modding-Tutorial)
