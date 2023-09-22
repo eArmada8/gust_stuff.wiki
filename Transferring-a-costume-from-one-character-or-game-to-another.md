@@ -38,7 +38,7 @@ I will also be removing the hair clip and the black hair band.  They overlap in 
 
 ## Merging meshes with identical materials
 
-Before we proceed to dealing with weight transfer, let's merge the meshes that we can merge.  This will make life easier coming up, since there are steps that we must repeat on every single transferred mesh coming up.
+Before we proceed to dealing with weight transfer, let's merge the meshes that we can merge.  This will make life easier coming up, since there are steps that we must repeat on every single transferred mesh.
 
 Open up mesh_metadata.json for the donor, Ryza's Sunlight Flower (pc00i).  Remember we are transferring meshes 3, 6, 7, 8, 9.  Go to the MESH_LOD section of the metadata, and take note of which shaders draw those meshes.  You can see here that actually the same shaders (@339F19F6 in block 0 and @00012B6D in block 1) draw all 5 of our meshes. 
 
@@ -101,7 +101,9 @@ Repeat for each mesh that you are transferring.
 
 Many times we are not so lucky.  What if SWING000_L_Bust and SWING000_R_Bust did not exist in any form?  Perhaps you are trying to move a costume from a character with those bones to one without, or similarly with skirt bones, etc.  In these cases, we can remove the influence of those bones entirely by assigning their influence to those of their parents.
 
-Looking at Ryza's Sunlight Flower (pc00i) skeleton (import the gltf), you can see that the parent of SWING000_L_Bust and SWING000_R_Bust is Spine2.  (and looking at Tita's skeleton, you can see those bones are absent)  *NOTE: Do not edit or work with the meshes in the gltf, you will be wasting your time!  Just use the gltf to see the skeleton!*
+*Remember that I actually renamed the bones above and now they exist. I do not need to remove them! I am including the following to teach you how to remove missing bones, but for this actual mod I have not removed them.*
+
+Looking at Ryza's Sunlight Flower (pc00i) skeleton ([import the gltf](https://github.com/eArmada8/gust_stuff/wiki/Obtaining-the-skeleton-for-weight-painting)), you can see that the parent of SWING000_L_Bust and SWING000_R_Bust is Spine2.  (and looking at Tita's skeleton, you can see those bones are absent)  *NOTE: Do not edit or work with the meshes in the gltf, you will be wasting your time!  Just use the gltf to see the skeleton!*
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/04_01.png)
 
