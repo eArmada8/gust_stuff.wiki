@@ -103,7 +103,7 @@ Many times we are not so lucky.  What if SWING000_L_Bust and SWING000_R_Bust did
 
 *Remember that I actually renamed the bones above and now they exist. I do not need to remove them! I am including the following to teach you how to remove missing bones, but for this actual mod I have not removed them.*
 
-Looking at Ryza's Sunlight Flower (pc00i) skeleton ([import the gltf](https://github.com/eArmada8/gust_stuff/wiki/Obtaining-the-skeleton-for-weight-painting)), you can see that the parent of SWING000_L_Bust and SWING000_R_Bust is Spine2.  (and looking at Tita's skeleton, you can see those bones are absent)  *NOTE: Do not edit or work with the meshes in the gltf, you will be wasting your time!  Just use the gltf to see the skeleton!*
+Looking at Ryza's Sunlight Flower (pc00i) skeleton ([import the gltf](https://github.com/eArmada8/gust_stuff/wiki/Obtaining-the-skeleton-for-weight-painting)), you can see that the parent of SWING000_L_Bust and SWING000_R_Bust is Spine2.  (and looking at Ryza's skeleton from Ryza 2, you can see those bones are absent)  *NOTE: Do not edit or work with the meshes in the gltf, you will be wasting your time!  Just use the gltf to see the skeleton!*
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/04_01.png)
 
@@ -113,7 +113,7 @@ This is our goal, moving the weight of SWING000_L_Bust and SWING000_R_Bust to Sp
 
 *Blue -> Green -> Yellow -> Orange -> Red is weight going from 0% influence up to 100% influence.  You can see how there is influence from Spine2 on the left, but very little on the breasts - because they are influenced primarily by SWING000_L_Bust and SWING000_R_Bust.* 
 
-Unlock all the weight groups.  In the sidebar, click Modifier Properties (the wrench icon), then Add Modifier, then Vertex Weight Mix.  Set A to the bone we keep (Spine2), B to the bone we will delete (RightChest), set Vertex Set to VGroup A or B, set Mix Mode to Add.  Repeat for Left Chest.  Apply the modifiers (it is in the drop down menu next to the camera icon).
+Unlock all the weight groups.  In the sidebar, click Modifier Properties (the wrench icon), then Add Modifier, then Vertex Weight Mix.  Set A to the bone we keep (Spine2), B to the bone we will delete (SWING000_R_Bust), set Vertex Set to VGroup A or B, set Mix Mode to Add.  Repeat for SWING000_L_Bust.  Apply the modifiers (it is in the drop down menu next to the camera icon).
 
 ![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/transfer_tutorial_img/02_12.png)
 
@@ -191,13 +191,13 @@ Repeat the same process for any other homeless polygons.
 
 ## Segmenting the Mesh
 
-We will now start segmenting the body mesh.  Select the first map.  I tried a bunch, and I determined that I could achieve this mod with 4 vgmaps (4,5,6,7).  That means currently my body mesh *has the contents of the future mesh 4, 5, 6 and 7* (4+5+6+7).  Here I started with 4.  Switch to face mode after selecting with vgmaps.  You can see my first segment.
+We will now start segmenting the body mesh.  Select the first map.  As stated earlier, I determined that I could account for the entire body mesh with 4 vgmaps (4,5,6,7).  That means currently my body mesh *has the contents of the future mesh 4, 5, 6 and 7* (4+5+6+7).  Here I started with 4.  Switch to face mode after selecting with vgmaps.  You can see my first segment, every triangle here is covered by 4.vgmap.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_01.png)
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_02.png)
 
-Go to object mode, and duplicate the mesh (Shift-D).  Both meshes will have the same selection.  Go back to edit mode on one of the meshes, invert the selection (Ctrl-I), and delete the faces.
+Go to object mode, and duplicate the mesh (Shift-D).  *I now have two copies of the body mesh, and both copies have the same selection.*  Go back to edit mode on one of the meshes, **invert the selection (Ctrl-I)**, and delete the faces. What is left behind will be the new 4.vb. Rename it to “New4” to reduce confusion.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_03.png)
 
@@ -205,11 +205,11 @@ Go to object mode, and duplicate the mesh (Shift-D).  Both meshes will have the 
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_05.png)
 
-Edit the other mesh and delete the faces *(without inverting)*.  The first mesh will be your new 4.vb (which I have named "New4" so that I do not confuse myself).  The second mesh has everything that isn't in the first mesh (it is now 5+6+7).
+Edit the other copy of the body mesh and delete the faces *(without inverting)*.  This mesh has everything that isn't in New4 (it is now 5+6+7).
 
 Now pick another vgmap, and repeat on the second mesh.  For me, I used 5.vgmap, and at the end I had New5 and (6+7). Keep going until you have segmented the mesh completely - you are done when the final scan lights up every remaining polygon.  As planned, I needed 4 vgmaps in the end (4, 5, 6, 7).
 
-Repeat for all your meshes.  Once I was done with the body, I did the bikini.  That one I separated into 2, without using the tool.  The bracelet will use 5.vgmap and everything else will use 9.vgmap.
+Repeat for all your meshes.  Once I was done with the body, I did the swimsuit.  That one I separated into 2, without using the tool.  The bracelet will use 5.vgmap and everything else will use 9.vgmap.
 
 ## Weight transfer
 
@@ -221,19 +221,19 @@ So far I have used 4.vgmap, 5.vgmap, 6.vgmap and 7.vgmap from pc20f, but remembe
 
 *Before going on, make sure to duplicate any mesh that you will need more than one of!  Remember that I have both a body segment and the bracelet using 5.vgmap, so I need TWO copies of 5.vb.  I duplicated it before moving on.
 
-Go into edit mode on your newly-made submesh (donor) and Select None.
+Let’s start with mesh 4. Go into edit mode on your newly-made submesh (New4, from the donor) and Select None.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_07.png)
 
-Go into edit mode on the submesh with the true vgmap that you will replace (recipient) and Select All.
+Go into edit mode on the submesh with the true vgmap that you will replace (4.vb, from the recipient) and Select All.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_08.png)
 
-Now in object mode, select the donor mesh (click) then select the recipient mesh (shift-click, or ctrl-click if you use the outliner window in the upper right).  Press Ctrl-J.
+Now in object mode, select the donor mesh New4 (click) then select the recipient mesh 4.vb (shift-click, or ctrl-click if you use the outliner window in the upper right).  Press Ctrl-J.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_09.png)
 
-There should only be one mesh now, and it should have the name of the recipient mesh (very important this is not reversed!!!).
+There should only be one mesh now, and it should have the name of the recipient mesh (4.vb - very important this is not reversed!!!).
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_10.png)
 
@@ -243,9 +243,13 @@ Go into edit mode, and the vertices / polygons you want to delete should be sele
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_11.png)
 
-Again, repeat for all your other meshes.  Here I repeated the above steps on the swimsuit, and found that I needed to pull the bracelet into its own mesh.  (The swimsuit replaces mesh 9, the bracelet would be an all new mesh {16.vb} that uses 5.vgmap.)
+Again, repeat for all your other meshes (New5 into 5.vb, New6 into 6.vb, so on).
 
-This is an excellent time to check your work.  There is still a decent amount of tutorial left, but none of it matters if you cannot get your weights correct.  Therefore it would be prudent to load the model into game now to check your weights.  [Repack your model and load it in-game](https://github.com/eArmada8/gust_stuff/wiki/Basic-Modding-Tutorial#repacking-the-model).  Note that I was not able to check my bracelet since it would be inserted as a brand new mesh, but I could do meshs 4,5,6,7 and 9 without editing metadata.)
+Repeat the above steps on the swimsuit (New9 into 9.vb). For the bracelet, I performed the anbove merge-and-delete into the second copy of 5.vb (bracelet into 5.vb.001).  To remind myself of where it will go, I renamed the mesh 16.vb after I finished the merge-and-delete.
+
+Export 4.vb, 5.vb, 6.vb, 7.vb, 9.vb and 16.vb: File menu -> Export -> 3DMigoto raw buffers (.vb + .ib). Overwrite the originals in your recipient (pc20f) folder.
+
+This is an excellent time to check your work.  There is still a decent amount of tutorial left, but none of it matters if you cannot get your weights correct.  Therefore it would be prudent to load the model into game now to check your weights.  [Repack your model and load it in-game](https://github.com/eArmada8/gust_stuff/wiki/Basic-Modding-Tutorial#repacking-the-model).  Note that I was not able to check my bracelet since it would be inserted as a brand new mesh, but I can preview meshs 4,5,6,7 and 9 without editing metadata.)
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_12.png)
 
