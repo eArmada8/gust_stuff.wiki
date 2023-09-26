@@ -1,6 +1,6 @@
 # Basic Modding Tutorial
 
-Here is a basic modding tutorial for folks who want to get started modding characters in Atelier Ryza (and theoretically other Atelier games from Firis onward).  Here we will do a basic mesh delete, mesh modification (partial delete in this case) and texture replacement.  This tutorial does not have any major spoilers, and is basically safe for someone who has played at least part of Atelier Ryza.
+Here is a basic modding tutorial for folks who want to get started modding characters in Atelier Ryza (and theoretically other Atelier games from Escha and Logy onward).  Here we will do a basic mesh delete, mesh modification (partial delete in this case) and texture replacement.  This tutorial does not have any major spoilers, and is basically safe for someone who has played at least part of Atelier Ryza.
 
 **Note that this is *not* a tutorial on how to use tools like Blender or Paint.NET.**  I will not be teaching basic universal skills - please refer to other tutorials like YouTube etc.  I particularly recommend watching ["3DMigoto Costume Mod Tutorial for Fairy Tail (PC)"](https://www.youtube.com/watch?v=z2nvJzkwHHQ) by Ikaros; while it was made for 3DMigoto, I learned 90% of what I know from that video alone.
 
