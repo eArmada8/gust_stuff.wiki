@@ -15,7 +15,7 @@ G1MG is split into 9 sections:
 - JOINT_PALETTES - Location of the bone maps (the "VGMAP" is derived from here)
 - INDEX_BUFFER - Location of the index buffers (the "IB" is here) - the data is not in the json, just a description
 - SUBMESH - The most important section, this is where all the primary assignments are.  (which IB, VB go with which bone map, which textures, which shader params, etc)
-- MESH_LOD - Describes a variety of things, such as the shader assignments, level of detail (LoD) assignments, cloth mesh data assignements.  For some reason, there are 2 blocks - *when making changes, update them both!*
+- MESH_LOD - Describes a variety of things, such as the shader assignments, level of detail (LoD) assignments, cloth mesh data assignments.  For some reason, there are 2 blocks - *when making changes, update them both!*
 
 ## Structure of the materials
 
@@ -44,7 +44,7 @@ Shaders seem to be assigned in MESH_LOD of all places.  Each LOD group has two e
                         },
 ```
 
-In this example, in block 0, submesh 8 and 9 use @E24D26E6, apparently.  Changing this hash code to another code (from the same G1M) seems to change the shader.   (The shader parameters must be compatible, more on that later.)
+In this example, in block 0, submesh 8 and 9 use @E24D26E6, apparently.  Changing this hash code to another code (from the same G1M) seems to change the shader.   *The shader parameters must be compatible, more on that later.  Also, I would presume that you cannot exchange cloth mesh (4D) shaders with non-cloth-mesh shaders, although I have not confirmed this.*
 
 ### Shader parameters
 
