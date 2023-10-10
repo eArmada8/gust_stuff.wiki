@@ -356,23 +356,27 @@ Mesh 9: materialIndex 0, shaderParamIndex 0.
 
 Additionally, I found that there are a total of 6 sections in MATERIAL, which are materialIndex 0 through materialIndex 5.
 
-I will create a 7th section by copying the first section ```"id_referenceonly": 0``` and placing it at the end.  (I named it ```"id_referenceonly": 6``` so that I will not confuse myself, but it is not strictly necessary.  I will replace the textures with the new ones that we added to the texture pack.
+I will create a 7th section by copying the first section ```"id_referenceonly": 0``` and placing it at the end.  *I named it ```"id_referenceonly": 6``` so that I will not confuse myself, but it is not strictly necessary.*  I will replace the textures with the new ones that we added to the texture pack.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/08_05.png)
 
-Now we tell the game to reference the new texture pack.  In SUBMESH, change materialIndex to 6 for meshes 4, 5, 6, 7, 9.
+Now we tell the game to utilize the new texture pack.  Go to the SUBMESH section.  Go to the section for mesh 4, and then change materialIndex to 6.  Repeat for meshes 5, 6, 7, and 9.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/08_06.png)
 
 ## Adding a new mesh
 
-Remember how we saved the bracelet as mesh 16?  It needs to be added to the metadata, and a material (shader + textures) must be assigned.
+Remember how we saved the bracelet as mesh 16?  It needs to be added to the metadata so that the import tool will know to incorporate it into the g1m.  A material (shader + textures) must be assigned so that the game is able to render it properly.
 
-First, create the submesh entry in SUBMESH.  Since I'm basing this on the bone palette of 5 (we are going to use 5.vgmap), I just copied the SUBMESH section ```"id_referenceonly": 5```, pasted it at the end and called it ```"id_referenceonly": 16```.  I want it to use the same materialIndex and shaderParamIndex as mesh 9 (the swimsuit), since it came from there.
+First, we will create a new entry in SUBMESH for mesh 16.  The best method to do this is to copy another section that uses the same bone palette (vgmap).  Because our new mesh utilizes 5.vgmap, I am going to copy the SUBMESH section ```"id_referenceonly": 5```.
+
+I copied the section and pasted the copy at the end of the SUBMESH section.  I changed the id to ```"id_referenceonly": 16```. *Again, setting the id is not important to the tool - I do this to reduce my own confusion.*
+
+I want it to use the same materialIndex and shaderParamIndex as mesh 9 (the swimsuit), since the bracelet came from that mesh.  Set materialIndex to 6, and then set shaderParamIndex to 0.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/08_07.png)
 
-I also need it to be assigned properly to the shaders themselves, ```"@339F19F6"``` and ```"@00012B6D"``` in block 0 and block 1, respectively, of MESH_LOD.  Add the number 16 to each list.
+[Remember that the material in g1m consists of 3 parts](https://github.com/eArmada8/gust_stuff/wiki/Changing-Materials-(Textures-and-Shaders)#structure-of-the-materials): the shader assignment, the shader parameter assignment and the texture assignment.  We have assigned the latter two, but we have not yet assigned the submesh to an actual shader yet.  We want to assign mesh 16 to the same shader as mesh 9, which are ```"@339F19F6"``` and ```"@00012B6D"``` in block 0 and block 1, respectively, of the MESH_LOD section.  Add the number 16 to each list.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/08_08.png)
 
