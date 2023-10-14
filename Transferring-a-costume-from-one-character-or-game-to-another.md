@@ -22,11 +22,11 @@ Hide these meshes, but *do not delete them.*  We will need them for weight trans
 
 ## Copying assets from the donor model
 
-Ok, on to the donor model!  Import all of pc00i.  Figure out what you are keeping, and delete the rest.  Here I figured out I am keeping 3, 6, 7, 8, 9, and possibly 10.  (I would also like to transfer 0, which is part of the swimsuit top tie, but it is a cloth mesh (4D) and therefore it cannot be transferred.
+Ok, on to the donor model!  Import all of pc00i.  Figure out what you are keeping, and delete the rest.  Here I figured out I am keeping 0, 3, 6, 7, 8, 9, and possibly 10.  *Note: Mesh 0, which is part of the swimsuit top tie, is a cloth mesh (4D) and thus it cannot be transferred as weighted.*
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/01_02.png)
 
-Mesh 10 is a troubling one - it has its own shader and is completely hidden behind the other meshes - it is never visible!  Here I have loaded it in the gltf with textures, so I can see what it looks like.  It does not look like a mesh Gust ever intended to be seen.  We will leave it out.  In the end, I transferred only 3, 6, 7, 8, 9.
+Mesh 10 is a troubling one - it has its own shader and is completely hidden behind the other meshes - it is never visible!  Here I have loaded it in the gltf with textures, so I can see what it looks like.  It does not look like a mesh Gust ever intended to be seen.  We will leave it out.  In the end, I transferred only 0, 3, 6, 7, 8, 9.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/01_03.png)
 
@@ -40,7 +40,7 @@ I will also be removing the hair clip and the black hair band.  They overlap in 
 
 Before we proceed to dealing with weight transfer, let's merge the meshes that we can merge.  This will make life easier coming up, since there are steps that we must repeat on every single transferred mesh.
 
-Open up mesh_metadata.json for the donor, Ryza's Sunlight Flower (pc00i).  Remember we are transferring meshes 3, 6, 7, 8, 9.  Go to the MESH_LOD section of the metadata, and take note of which shaders draw those meshes.  You can see here that actually the same shaders (@339F19F6 in block 0 and @00012B6D in block 1) draw all 5 of our meshes. 
+Open up mesh_metadata.json for the donor, Ryza's Sunlight Flower (pc00i).  Remember we are transferring meshes 0, 3, 6, 7, 8, 9.  Go to the MESH_LOD section of the metadata, and take note of which shaders draw those meshes.  You can see here that actually the same shaders (@339F19F6 in block 0 and @00012B6D in block 1) draw all five of our basic meshes (3, 6, 7, 8, 9).  Which shader draws mesh 0 is irrelevant, because it is a cloth mesh and we cannot transfer it directly.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_01.png)
 
@@ -50,6 +50,7 @@ Looking in the SUBMESH section, we can see what textures and shader parameters t
 
 Going through the metadata, I find:
 ```
+Mesh 0: materialIndex 0, shaderParamIndex 2.
 Mesh 3: materialIndex 0, shaderParamIndex 0.
 Mesh 6: materialIndex 0, shaderParamIndex 2.
 Mesh 7: materialIndex 0, shaderParamIndex 2.
@@ -59,6 +60,8 @@ Mesh 9: materialIndex 0, shaderParamIndex 2.
 
 Since I have confirmed that meshes 6, 7, 8, and 9 all use the same shader with the same materialIndex and shaderParamIndex sections, I can safely merge them for the coming steps.  In Object mode, select all four meshes (hold down Ctrl and click on each one), then press Ctrl-J.
 
+*Note: Mesh 0 also has matching parameters and will be merged, but do not merge it yet as it is a cloth mesh!*
+
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_03.png)
 
 *Note that they all use the same material (textures+shader), but they all have different bone palettes!  If you merge them and attempt to push them into the game, this will be the result.*
@@ -66,6 +69,44 @@ Since I have confirmed that meshes 6, 7, 8, and 9 all use the same shader with t
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_04.png)
 
 *We are only merging them now because we will be segmenting them back into pieces later.*
+
+## Merging cloth meshes into basic meshes
+
+We also need to place mesh 0 somewhere.  As we can see from our investigations in the prior section, mesh 0 uses materialIndex 0 and shaderParamIndex 2, so it can join the body mesh.  (It is strange that it is not part of the bikini mesh, but this is how the model is designed.)
+
+The vertex groups for this mesh are meaningless; the only vertices with meaningful group assignments are the ones that touch the basic mesh it is attached to.  As you can see, the vertices at the top have correct weights, the vertices below do not.
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_05.png)
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_06.png)
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_07.png)
+
+*On the left, you can see the blue section in the lower section of the ribbon on both sides - there is no weight assigned there.  On the right, the final product that is properly weighted.*
+
+In the image above, you can see that the vertices at the top are mostly governed by Spine2 (weight of 0.985, which means that 98.5% of the vertex movement is from Spine2).  Therefore, the easiest way to proceed is to assign all the weight on the rest of the strip to Spine 2.
+
+Go into Edit Mode, and turn on X-ray mode.
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_08.png)
+
+Use Circle Select (Select menu -> Circle Select), and select all the vertices except for the vertices that touch the basic mesh.
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_09.png)
+
+Select Spine2 in the list of vertex groups, make sure assignment is set to 1.000 (right below the Assign / Remove buttons), and press Assign.
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_10.png)
+
+In Weight Paint mode, use Normalize All (Weights Menu -> Normalize All), and deselect Lock Active.
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_11.png)
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_12.png)
+
+Finally, merge mesh 0 into the body mesh (meshes 6+7+8+9).  Repeat for any other cloth meshes that you want to transfer.
+
+*Note: This was a fairly simple mesh to merge, because we were able to satisfactorily assign all the weight to Spine2.  For some meshes, you may need to assign the weight to more than one bone (vertex group).  If that is the case, then follow the instructions below on joining the head to the neck.  There I am copying the weights from the head to the neck - instead you will copy the weights from the properly weighted vertices to the vertices with empty weight assignments.*
 
 ## Finding missing bones 
 
