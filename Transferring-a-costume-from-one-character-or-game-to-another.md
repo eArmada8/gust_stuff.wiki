@@ -76,13 +76,17 @@ We also need to place mesh 0 somewhere.  As we can see from our investigations i
 
 The vertex groups for this mesh are meaningless; the only vertices with meaningful group assignments are the ones that touch the basic mesh it is attached to.  As you can see, the vertices at the top have correct weights, the vertices below do not.
 
+*This vertex touches a basic mesh (7.vb), and so it has normal weights that add up to 1.0*
+
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_05.png)
+
+*This vertex is a 4D vertex, and has it no weights. (Some may be partially weighted.)*
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_06.png)
 
-![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_07.png)
-
 *On the left, you can see the blue section in the lower section of the ribbon on both sides - there is no weight assigned there.  On the right, the final product that is properly weighted.*
+
+![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/02_07.png)
 
 In the image above, you can see that the vertices at the top are mostly governed by Spine2 (weight of 0.985, which means that 98.5% of the vertex movement is from Spine2).  Therefore, the easiest way to proceed is to assign all the weight on the rest of the strip to Spine 2.
 
