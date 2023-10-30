@@ -9,7 +9,7 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 1. Install Python 3, if you don't have it already.  (Microsoft store, I'm using python 3.9 but any version newer should work.)
 2. Install Blender (free!) in Steam.  Optional: change to 3.33 LTS (right click Blender in steam, select Properties -> Betas -> 3.33 stable LTS).
 3. Install [Paint.NET](https://getpaint.net/), which is free from the author's website.  (If you would like to support the author monetarily, it is available for a fee from the Microsoft store.)
-4. Download DarkStarSword's plugin [here](https://github.com/DarkStarSword/3d-fixes/raw/master/blender_3dmigoto.py) (Right Click, Save As).
+4. Download DarkStarSword's plugin [here](https://raw.githubusercontent.com/DarkStarSword/3d-fixes/c6daca90d64b0fb53f2ebf70806e539b8007d328/blender_3dmigoto.py) (Right Click, Save As).
 5. Install the plugin (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install).
 6. Download the [G1M Exporter](https://github.com/eArmada8/gust_stuff/releases).
 7. Run the included "install_pyquaternion.bat" batch file, which will install all necessary python libraries to use the toolset.
