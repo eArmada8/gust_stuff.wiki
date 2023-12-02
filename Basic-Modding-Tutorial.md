@@ -27,6 +27,8 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/basic_tutorial_img/01_02.png)
 
+*NOTE: Original g1t files have proper offsets and should unpack without issue using Gust Tools.  However, attempting to open g1t files from some mods packed with older tools may result in a "File Size Mismatch" error.  Use [this script](https://raw.githubusercontent.com/eArmada8/gust_stuff/main/misc/g1t_filesize_repair.py) to repair the g1t file (Right click, Save As).*
+
 Inside the work folder, you will see 1. elixir.json, which Gust Tools uses to know what files to pack back into the .elixir.gz file, 2. g1t.json, which Gust Tools uses to know what files to pack back into the .g1t file.  All the textures are this folder, as well as the model in G1M format.
 
 4. Put g1m_export_meshes.py, g1m_import_meshes.py, g1m_to_basic_gltf.py and lib_fmtibvb.py into the pc00a_model.  Double-click g1m_export_meshes.py to unpack PC00A_MODEL_default.g1m which is the packed model file.  PC00A_MODEL.g1m is the external skeleton.
