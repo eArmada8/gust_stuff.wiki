@@ -320,7 +320,7 @@ Now all the seams should be gone!  (Again, I've turned off Outlines in Viewport 
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/10_05.png)
 
-# Test export
+## Test export
 
 This is an excellent time to check your work.  There is still a decent amount of tutorial left, but none of it matters if you cannot get your weights correct.  Therefore it would be prudent to load the model into game now to check your weights.
 
