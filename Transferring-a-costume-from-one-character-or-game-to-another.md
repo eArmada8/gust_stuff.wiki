@@ -236,21 +236,23 @@ Repeat the same process for any other homeless polygons.
 
 ## Segmenting the Mesh
 
-We will now start segmenting the body mesh.  Select the first map.  As stated earlier, I determined that I could account for the entire body mesh with 4 vgmaps (4,5,6,7).  That means currently my body mesh *has the contents of the future mesh 4, 5, 6 and 7* (4+5+6+7).  Here I started with 4.  Switch to face mode after selecting with vgmaps.  You can see my first segment, every triangle here is covered by 4.vgmap.
+We will now start segmenting the body mesh.
+
+Before we start, be sure to duplicate the mesh.  We will need the complete mesh later for copying normal vectors so that seams are not visible in game.  In the following screenshots, I've named the body I will segment `body` and its duplicate `body_duplicate`.  Hide the duplicate mesh.
+
+Select the first map.  As stated earlier, I determined that I could account for the entire body mesh with 4 vgmaps (4,5,6,7).  That means currently my body mesh *has the contents of the future mesh 4, 5, 6 and 7* (4+5+6+7).  Here I started with 4.  Switch to face mode after selecting with vgmaps.  You can see my first segment, every triangle here is covered by 4.vgmap.
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_01.png)
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_02.png)
 
-Go to object mode, and duplicate the mesh (Shift-D).  *I now have two copies of the body mesh, and both copies have the same selection.*  Go back to edit mode on one of the meshes, **invert the selection (Ctrl-I)**, and delete the faces. What is left behind will be the new 4.vb. Rename it to “New4” to reduce confusion.
+Separate the segment by selection (Mesh -> Separate -> Selection, or press P).
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_03.png)
 
+Rename the new segment “New4” to reduce confusion.  Notice that it is still selected as a second mesh (text in red), be sure to unselect it (by clicking on the mesh we are *actually* working on, `body` in the case of my screenshot).
+
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_04.png)
-
-![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/06_05.png)
-
-Edit the other copy of the body mesh and delete the faces *(without inverting)*.  This mesh has everything that isn't in New4 (it is now 5+6+7).
 
 Now pick another vgmap, and repeat on the second mesh.  For me, I used 5.vgmap, and at the end I had New5 and (6+7). Keep going until you have segmented the mesh completely - you are done when the final scan lights up every remaining polygon.  As planned, I needed 4 vgmaps in the end (4, 5, 6, 7).
 
