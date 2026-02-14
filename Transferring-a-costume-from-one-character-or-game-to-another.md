@@ -302,6 +302,8 @@ Segmenting the meshes will cause Blender to make visible edges where the segment
 
 Interestingly, in Ryza 2, this does not seem to be a problem, so you can probably safely skip to the next section for the Ryza games.  For Atelier Yumia, however, we will need to fix those seams.
 
+*NOTE: Be sure to do this after weight transfer, because the merge-and-delete process will re-introduce the seams!*
+
 Select our new 4.vb in Object Mode.  Add a Data Transfer modifier.  (Sidebar -> Modifier Properties -> Add Modifier -> Data Transfer)
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/transfer_tutorial_img/10_02.png)
