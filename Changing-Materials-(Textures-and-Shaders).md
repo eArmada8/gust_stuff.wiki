@@ -203,6 +203,8 @@ The most important thing to keep in mind is that the new section likely requires
 
 Aha!  This is where the two materials differ.  They had the same shaders, same materials, but the parameters are different.  Mesh 10 is using the parameters at ```"shaderParamIndex": 0``` and mesh 15 is using the parameters at ```"shaderParamIndex": 2```.  Since I just want mesh 10 to look like mesh 15, all I have to do is set ```"materialIndex": 2``` in mesh 10's section of SUBMESH.
 
+*NOTE:*  I do not know exactly what `boneIndex` is, but it does not refer to bones.  In Atelier Yumia, it is the value that controls switching color variants, so it has something to do with shaders.  In general, make sure it is the same value as `shaderParamIndex`.  If you set ```"materialIndex": 2```, then also set ```"boneIndex": 2``` (at least in Atelier Yumia).
+
 It turns out that ```"shaderParamIndex": 0``` (on the left) and ```"shaderParamIndex": 2``` (on the right) differ only by a single value, "rampIndex".
 
 ![](https://github.com/eArmada8/gust_stuff/blob/main/doc/mats_tutorial_img/01_03.png)
